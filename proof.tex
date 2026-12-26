@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={A tip damping patch under follower loading},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}MECHANICS \quad / \quad FOLLOWER LOADING}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\om}{\omega}
+{\Huge\bfseries\color{ink}How wide should a damping patch be\\[2pt]under follower loading?\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{The question}
+Apply a small compressive tangential load to the free end of a clamped beam. Distribute external drag uniformly over an interval near that end. Can sufficient width protect every placement in a tolerance band against flutter at \emph{every} positive drag strength?
+
+In dimensionless variables take $0<x<1$ and
+\[
+ y_{tt}+y_{xxxx}+y_{xx}+\frac{\gamma}{2h}\mathbf 1_I(x)y_t=0,\qquad
+ I=[1-s-h,1-s+h].
+\]
+At the clamp $y=y_x=0$. At the tip $y_{xx}=y_{xxx}=0$. The total viscous coefficient is $\gamma>0$. Write $s\in[\eps/2,\eps]$, $h=\la\eps^3$ with fixed $\la>0$ and $\eps>0$ so small that $h<\eps/2$, $\eps<1/2$. Let
+\[
+ B(t)=\cos t-\sin t+\ee^{-t},\qquad
+ \tau=\min\{t>0:B(t)=0\},\qquad
+ \la_*=\frac{\sqrt3\,\ee^{-\tau}}{2\sin\tau\cdot\tau^3}=0.317784\ldots .
+\]
+\textbf{Prove or disprove.} For each $\la>\la_*$ there is an $\eps_0(\la)>0$ such that for every $0<\eps<\eps_0$, every allowed $s$ and every $\gamma>0$, each nonzero separated solution $\ee^{zt}u(x)$ has $\operatorname{Re}z<0$.
+
+\subt{Partial results proposed here}
+We prove this conclusion for
+\[
+ \boxed{\quad 0<\gamma h\log(2/h)\le c(\la)\quad}
+\]
+with some $c(\la)>0$. On the other side, for every $0<\la<\la_*$ and every sufficiently small $\eps$ there is a placement with instability for all sufficiently weak positive drag. A mismatch of the direct and adjoint nodes survives the patch average precisely up to a cubic width scale.
+
+We also give four finite instability certificates for the differential equation. These examples lie below the proposed threshold. The high-gain regime above the threshold remains open in this work.
+\page{1 \quad Why ask about width?}
+For the conservative cantilever without follower load the drag removes energy. For the follower problem, even though the same drag still dissipates power locally, the tip can supply power. For a smooth real motion the exact balance here is
+\[
+ \frac{\dd}{\dd t}\frac12\int_0^1(y_t^2+y_{xx}^2-y_x^2)\dd x
+ =-y_x(1,t)y_t(1,t)-\frac{\gamma}{2h}\int_I y_t^2\dd x.
+\]
+The energy on the left is positive for nonzero states by the clamp and Cauchy--Schwarz. Its derivative can have either sign. Energy alone does not tell us which locations to avoid.
+
+\subt{A local diagnostic}
+At a simple undamped frequency the first response of a pole to drag is determined by the \emph{product} of two mode shapes. These shapes agree for a selfadjoint problem. Here one can change sign before the other as one moves in from the tip. A patch centered between the nodes can have negative average product. A wider patch samples enough of the positive product on both sides to restore stability at first order.
+
+The nearest nodes of higher modes accumulate toward the tip. We must control the whole family, including modes oscillating many times on one patch. Restricting to a prescribed number of modes would predict stability at weak drag for all sufficiently small $\eps$, for any positive width. This prediction misses the instability below $\la_*$.
+
+\subt{Scope and relation to prior work}
+This is the zero tip mass and zero internal viscosity case of the linear column in Tommasini et al.\ [1, Eqs. (21)--(23)], with unit dimensionless load and a spatially varying external viscosity. The distinction between the end conditions for a follower force and for a fixed-direction force is essential. No extra shear term proportional to $y_x(1)$ occurs here.
+
+Dissipation-induced instability and sensitivity to the way damping vanishes are established phenomena [1,2]. Lumped dashpot placement has been studied via modal sensitivity [3]. We ask a uniform question for finite widths and arbitrary strengths. We make no priority claim for the general phenomenon. The parameter $\eps$ describes geometry, and the load stays fixed. Allowing $\gamma$ to depend on $\eps$ includes concentrations far beyond perturbative damping.
+
+By a mode we mean a nonzero $u\in H^4(0,1)$ satisfying the four end conditions and the separated equation almost everywhere. Equivalently one matches the first four state entries $u,u',u'',u'''$ across each interface. We ask only about the location of poles. No decay estimate uniform in mode number or parameters is asserted.
+\page{2 \quad Separating the undamped modes}
+Continue the load from zero to one using $A_p=D_x^4+pD_x^2$ on the stated domain, $0\le p\le1$, in $L^2(0,1)$. At zero load integration by parts gives a positive selfadjoint operator with
+\[
+ \norm{u''}_2^2=(u,A_0 u),\qquad
+ u\in\mathcal D(A_0).
+\]
+For instance its inverse is the product of the twice-integration map from the clamp with its adjoint, hence compact. Solving the elementary end equations (also derived on the next page) gives eigenvalues $\theta_n^4$ for the positive roots of
+$\cos\theta=-\operatorname{sech}\theta$, in increasing order from $n=1$.
+
+For clarity, $\theta_1\in(1.85,2)$ by monotonicity on $[\pi/2,\pi]$ and evaluation at the endpoints of the smaller interval. Above $\pi$ a root must lie within $1/4$ of a zero of cosine, since $\operatorname{sech}\pi<\sin(1/4)$. On each such neighborhood the derivative of cosine dominates that of the correction. Sign changes give one root per neighborhood. Thus all roots are simple and
+\[
+ \theta_n=(n-\tfrac12)\pi+O(\ee^{-\pi n}),\qquad
+ \theta_{n+1}^2-\theta_n^2>2 .
+\]
+
+\subt{An elementary resolvent enclosure}
+For $\zeta$ outside the spectrum of $A_0$,
+\[
+ \norm{D_x^2(A_0-\zeta)^{-1}}
+   =\sup_n\frac{\theta_n^2}{|\theta_n^4-\zeta|}.
+\]
+The disks $|\zeta-\theta_n^4|<2\theta_n^2$ are pairwise disjoint and lie strictly in the right half-plane. On their complement the norm above is at most $1/2$. The bounded inverse of $I+pD_x^2(A_0-\zeta)^{-1}$ there gives a compact resolvent for $A_p$ by factorization.
+
+The contour projection on each disk varies continuously in $p$ in operator norm, so its rank stays one. There is no spectrum outside these disks. Real coefficients and conjugation symmetry force the unique eigenvalue in each disk to be real. Denote it by $\om_n^2$ with $\om_n>0$. At every fixed $p$,
+\[
+ \om_n=\theta_n^2+O(1),\qquad
+ \om_{n+1}-\om_n\asymp n,\qquad
+ |\om_k-\om_j|\ge c|k^2-j^2|.
+\]
+The last bound follows by summation, using strict separation for the finitely many low frequencies. Here and below comparison constants are positive and independent of the mode indices.
+\page{3 \quad Direct and adjoint shapes}
+The adjoint satisfies the same differential expression with the same clamp, and at the free tip
+\[
+ v''+p v=v'''+p v'=0.
+\]
+These are the two coefficients obtained by testing against arbitrary $u'(1),u(1)$ in the boundary form. For one mode use $a,b>0$ defined by
+\[
+ b^2-a^2=p,\qquad ab=\om_n.
+\]
+Write the shape as $H+J$, with $H''=a^2H$, $J''=-b^2J$. At the tip the two conditions become $H=m J$, $H'=m J'$ with
+\[
+ m_{\rm R}=b^2/a^2,\qquad m_{\rm L}=a^2/b^2
+\]
+for the direct and adjoint modes, respectively. A clamped pair of basis functions is $\cosh ax-\cos bx$ and $\sinh ax-(a/b)\sin bx$. The two tip equations have determinant
+\[
+ a(1+m^2)+2am\cosh a\cos b+\frac{mp}{b}\sinh a\sin b .
+\]
+Division by $2am\cosh a$ gives the same equation in either case,
+\[
+ \cos b+\frac{p}{2ab}\tanh a\sin b
+       +\frac{a^4+b^4}{2a^2b^2\cosh a}=0.                                      \tag{1}
+\]
+Using the first tip condition, take
+\begin{align*}
+ U_m(x)&=\ee^{-ax}-\cos bx+\frac ab\sin bx+
+            g_m\left(\sinh ax-\frac ab\sin bx\right),\\
+ g_m&=\frac{m((a/b)\sin b-\cos b)-\ee^{-a}}{\sinh a+m(a/b)\sin b}.
+\end{align*}
+Indeed $a^2\ge(\sqrt{1+4(1.85)^2((1.85)^2-2)}-1)/2>1.7$, so $\sinh a>b/a\ge m a/b$.
+
+Neither shape vanishes at the tip. Otherwise $H(1)=J(1)=0$ and the shape equals $A\sinh a(1-x)+C\sin b(1-x)$ with $C/A=a/(mb)$ from the derivative condition. The clamp would give $|C/A|\ge\sinh a$, impossible for either $m$. By continuation from $p=0$, the pair has the same sign at the tip.
+\page{4 \quad Justifying modal expansions}
+The real pairing $N_n=\int_0^1 U_{m_{\rm R}} U_{m_{\rm L}}\dd x$ cannot vanish. If it did, the direct shape would be in the range of $A_p-\om_n^2$ by the Fredholm alternative, giving a generalized eigenvector at an algebraically simple eigenvalue. Thus $N_n>0$ by continuity from zero load. Set
+\[
+ R_n=U_{m_{\rm R}}/\sqrt{N_n},\qquad L_n=U_{m_{\rm L}}/\sqrt{N_n}.
+\]
+Then $(L_k,R_n)=\delta_{kn}$ in the usual space inner product, linear in the second slot.
+
+\subt{Comparison with the orthonormal cantilever modes}
+By the disk bound, $b=\theta_n+O(1/n)$ and $a=\theta_n+O(1/n)$. Hence $g_m=O(\ee^{-a})$. Both shapes are uniformly bounded, with derivatives bounded by $C n$. In particular $N_n\to1$, since each shape differs in $L^2$ by $o(1)$ from $-\cos(\theta_n x)+\sin(\theta_n x)$ and the latter has squared norm tending to one.
+
+More precisely, the change of either shape \emph{from its zero-load shape} is $O(1/n)$ in the supremum norm. For the potentially large hyperbolic term use
+\[
+ g_m\sinh ax=(g_m\sinh a)\frac{\sinh ax}{\sinh a}.
+\]
+The first factor differs from $(a/b)m\sin b-m\cos b$ by $O(\ee^{-a})$, so its change is $O(1/n)$. The ratio has bounded derivative with respect to $a$ uniformly on $0\le x\le1$, by the exponential formula. All remaining terms have the asserted bound directly. The change of normalization is therefore also $O(1/n)$.
+
+\subt{Completeness and bounded synthesis}
+The map sending the normalized zero-load orthonormal basis to $R_n$ is identity plus a Hilbert--Schmidt operator by square summability of these changes. It is injective since pairing its image with each $L_k$ recovers the corresponding coefficient. Fredholm index zero gives a bounded inverse. Consequently
+\[
+ u=\sum_n R_n(L_n,u)
+\]
+with $L^2$ convergence and square-summable coefficients for every $u\in L^2$. We use this basis property both to restrict a resolvent kernel to $I$ and to exclude poles entering the unstable half-plane from arbitrarily high frequencies at fixed geometry.
+\page{5 \quad The thin region near the tip}
+Fix $p=1$ henceforth. Put $t=b(1-x)$ for each mode. For all high enough indices divide $R_n,L_n$ by their common factor $\sin b/\sqrt{N_n}$, bounded away from zero in modulus by (1), and write the results as $M+\Delta,M-\Delta$. On $0\le t\le b/2$ one has
+\begin{align}
+ M(t)&=B(t)+O(b^{-2}),\tag{2}\label{eq:B}\\
+ \Delta(t)&=b^{-2}\ee^{-t}
+      +O\big(b^{-4}(1+t)\ee^{-t}+\ee^{-a/2}\big).\tag{3}\label{eq:D}
+\end{align}
+The same error bounds hold for the first two derivatives in $t$.
+
+To see this, write $q=a/b=\sqrt{1-b^{-2}}$. The trigonometric part of $U_m/\sin b$ up to exponentially small terms is
+\[
+ (q-\cot b)\cos t-(1+q\cot b)\sin t .
+\]
+Equation (1) gives $\cot b=O(b^{-2})$. The hyperbolic part is $m(q-\cot b)\ee^{-qt}+O(\ee^{-a/2})$ including the derivatives under consideration. Now
+\[
+ (m_{\rm R}-m_{\rm L})/2=b^{-2}+O(b^{-4}),\quad
+ (m_{\rm R}+m_{\rm L})/2=1+O(b^{-4}).
+\]
+Since $(1-q)t=O(1/b)$ in this region, the two estimates follow.
+
+\subt{Which node controls the sign?}
+At a zero $t_j$ of $B$,
+\[
+ B'(t_j)=-2\sin t_j,\qquad
+ \frac{\sqrt3\,\ee^{-t_j}}{|B'(t_j)|t_j^3}
+ \le \la_* .
+\]
+In detail, $B$ decreases on $[0,\pi/2]$ and changes sign between 1 and 1.1. From $\pi/2$ to 3, $\cos t-\sin t\le-1$. For $t_j\ge3$, $|\cos t_j-\sin t_j|\le\ee^{-3}$ implies $|\sin t_j|>0.6$. Hence the displayed ratio for these later nodes is below $0.003$ whereas the first ratio exceeds $0.2$.
+
+Moreover $B(t)\to0$ along a sequence implies distance to its zero set tends to zero. For bounded $t$ this is compactness. For $t\to\infty$ the exponentially small term moves each sufficiently late simple trigonometric zero by $o(1)$, as seen by taking opposite signs a fixed small distance to either side.
+\page{6 \quad A uniform comparison at all the nodes}
+Use $\av{f}=(2h)^{-1}\int_I f\dd x$ and the corresponding $L^2$ norm $\norm{\cdot}_I$. Write $P f=\av{f}\mathbf1$ and $Q=I_{\rm op}-P$ with $I_{\rm op}$ the identity. In $t$ coordinates the interval has center $t_c=bs$ and half-width $\ell=bh$ with the same normalized measure.
+
+\subt{Asymptotics along arbitrary placements}
+Consider sequences with $\eps\downarrow0$ and $n\to\infty$. The estimates on the previous page apply throughout the patch for all sufficiently small $\eps$.
+
+If $\ell$ stays bounded below, then $\norm{M}_I$ stays bounded below. For $\ell\to\infty$, the squared mean norm of $\cos t-\sin t$ tends to one and the exponential has mean square tending to zero. For bounded $\ell$ separated from zero and bounded $t_c$, compactness applies since $B$ is not identically zero on any interval. For $t_c\to\infty$ one uses compactness of the trigonometric phase instead.
+
+Suppose $\ell\to0$ and $B(t_c)\to0$. Let $t_j$ be a nearest zero, allowing $j$ to vary. By (\ref{eq:B}) and uniform bounds for second derivatives,
+\[
+ \norm{QM}_I=(|B'(t_j)|+o(1))\ell/\sqrt3 .
+\]
+Indeed the linear term about $t_c$ has this norm up to $o(\ell)$ and the centered remainder has norm $O(\ell^2)$. By (\ref{eq:D}) we now have
+\begin{align*}
+ \frac{\norm{\Delta}_I}{\norm{QM}_I}
+ &\le\frac{\sqrt3\,(\ee^{-t_j}+o(1))}
+            {(|B'(t_j)|+o(1))\,b^3 h}\\
+ &\le \frac{\la_*}{\la}+o(1),
+ \qquad b^3h=\la(b\eps)^3\ge\la\,t_c^3 .
+\end{align*}
+Here $|B'(t_j)|$ is bounded below, and $t_c=t_j+o(1)$ stays away from zero. The use of the centered part alone is important. Even removing most of the mean by a gain-dependent factor will leave enough signal in $M$ when $\la>\la_*$.
+
+Finally if $\ell\to0$ but $|B(t_c)|$ stays bounded below, then $|\av M|$ stays bounded below and
+\[
+ |\av\Delta|\le C b^{-2},\qquad \norm{Q\Delta}_I\le C b^{-2}\ell .
+\]
+These alternatives suffice after passage to subsequences.
+\page{7 \quad Below threshold there are bad placements}
+Fix $\la<\la_*$ positive. For each sufficiently small $\eps$ take the first $n$ with $b\eps\ge\tau+\sqrt{\eps}$. The large-index spacing bound gives
+\[
+ b\eps=\tau+\sqrt{\eps}+O(\eps),\qquad
+ \ell=\la(b\eps)^3 b^{-2}.
+\]
+There is a choice of center $t_c=\tau+O(b^{-2})$ with $\av M=0$. In fact on a fixed neighborhood of $\tau$ the mean of $M$ on the symmetric interval of half-width $\ell$ differs from $B(t_c)$ by $O(b^{-2}+\ell^2)$. This follows from (\ref{eq:B}) and Taylor expansion. The derivative of $B$ at $\tau$ is negative. Taking the two centers $\tau\pm C b^{-2}$ for sufficiently large fixed $C$ gives opposite signs. Both centers are strictly inside $[b\eps/2,b\eps]$.
+
+For this tuned placement the patch product satisfies
+\begin{align}
+ \frac{N_n b^4}{\sin^2 b}\av{R_n L_n}
+ &=b^4\big(\norm{QM}_I^2-\norm{\Delta}_I^2\big)\notag\\
+ &\longrightarrow \frac{4\sin^2\tau}{3}\la^2\tau^6-\ee^{-2\tau}<0 .
+ \tag{4}
+\end{align}
+Thus for each sufficiently small $\eps$ the sign is strictly negative for an actual mode of the continuum problem.
+
+\subt{Motion of a simple pole}
+At fixed geometry write $W=\mathbf 1_I/(2h)$ for multiplication on $L^2(0,1)$. Starting at $z_0=i\om_n$, the pencil $A_1+z^2+\gamma z W$ has a locally analytic eigenvalue branch. To see it, normalize the coefficient of $R_n$ to one, solve the projected equation on the complementary spectral subspace by a Neumann series, then apply the scalar implicit function theorem in the remaining equation. Its $z$ derivative at zero drag is $2z_0\ne0$. Pairing with $L_n$ gives
+\[
+ z'(0)=-\tfrac12(L_n,W R_n)=-\tfrac12\av{L_n R_n}.
+\]
+The conjugate branch gives the same real derivative. Equation (4) proves growth at all sufficiently small positive $\gamma$ for this placement. How small may depend on $\eps$. This implication uses only one simple mode at a time.
+\page{8 \quad Reducing a possible crossing to the patch}
+Take $\om>0$ and $z=i\om$. Choose a nearest $\om_j$ to $\om$ (either at a tie). Use the reduced kernel
+\[
+ T(x,y)=\sum_{k\ne j}\frac{\om R_k(x)L_k(y)}{\om_k^2-\om^2},\qquad x,y\in I ,
+\]
+with normalized patch integration in $y$. In particular $T$ is real. The omitted term may be exactly resonant. For every remaining term,
+\[
+ \frac{\om}{|\om_k^2-\om^2|}
+ \le\frac1{|\om_k-\om|}\le\frac{2}{|\om_k-\om_j|}
+ \le\frac C{|k^2-j^2|}.
+\]
+The series converges absolutely and uniformly for each $\om$ by the uniform bounds on shapes. Let $d=T(1-s,1-s)$ and $E=T-dP$. Then
+\[
+ |d|+\norm T\le C\frac{\log(2+j)}{j},
+ \qquad \norm E\le C h\log(2/h).                                           \tag{5}
+\]
+Here operator norms use the normalized patch measure. For the first estimate sum the preceding bound, splitting at $j/2,2j$. On the middle block the summand is bounded by $C/(j|k-j|)$, with sum $O(\log(2+j)/j)$. Each tail sums to $O(1/j)$. For the second estimate the uniform derivative bounds insert a factor $\min(1,kh)$ in this sum, up to a constant. For $j\ge1/h$ the first bound suffices. For smaller $j$ the lower and middle blocks cost at most $C h\log(2+j)$. The upper tail costs at most
+$C\sum_{k>2j}\min(1,kh)/k^2\le C' h\log(2/h)$.
+
+\subt{The exact two equations}
+Let $U=u|_I$ and $c_j=(L_j,u)$. Applying the modal expansion to all coefficients other than $j$ gives
+\[
+ (I_{\rm op}+i\gamma T)U=c_j R_j|_I,\qquad
+ (\om_j^2-\om^2)c_j=-i\gamma\av{L_j U}.                                   \tag{6}
+\]
+In particular no division by the potentially zero detuning occurs. The complement sum restricted to $I$ agrees with the kernel expression by absolute convergence. If $\gamma\norm E<1$, the first operator is invertible since $(I_{\rm op}+i\gamma d P)^{-1}$ has norm at most one. Thus $c_j\ne0$ for a nonzero mode by (6) and the complementary coefficients.
+\page{9 \quad The angle after suppressing the mean}
+Let $H=h\log(2/h)$. For now allow $0\le\gamma H\le1$. Set
+\[
+ \rho=(1+\gamma^2d^2)^{-1/2},\qquad D=Q+\rho P.
+\]
+For $\la>\la_*$ there are constants $\alpha>0$ and $\eps_0>0$ such that for all $0<\eps<\eps_0$, all allowed $s,\gamma$ in this range and all $\om,j$ as above,
+\[
+ \av{(DL_j)(DR_j)}\ge\alpha \norm{DL_j}_I\norm{DR_j}_I .                   \tag{7}
+\]
+Neither norm vanishes by analyticity of the shapes and invertibility of $D$.
+
+\subt{Proof by sequences}
+If (7) failed we could take $\eps\to0$ with the normalized inner product having limit at most zero. First, for bounded $j$ pass to a fixed index. Both means tend to nonzero tip values of the same sign. The centered parts are $O(h)$, whereas $\rho\ge cH$ by (5). Thus the normalized inner product tends to one.
+
+For $j\to\infty$ use $b=b_j$ and the estimates in Sections 5 and 6. In each case below we obtain
+$\norm{D\Delta}_I\le r\norm{DM}_I$ with some $r<1$ eventually along a subsequence. This implies a normalized inner product at least $(1-r)/(1+r)$ by expanding the numerator and using the triangle inequality in the denominator.
+\begin{itemize}
+\item If $\ell$ stays bounded below, then $j\ge c/h$. By (5), $\gamma |d|$ stays bounded and $\rho$ stays bounded below. Now $\norm{M}_I$ stays bounded below while $\norm{\Delta}_I\to0$.
+\item If $\ell\to0$ and $B(t_c)\to0$, then
+\[
+ \frac{\norm{D\Delta}_I}{\norm{DM}_I}\le
+ \frac{\norm{\Delta}_I}{\norm{QM}_I}
+ \le\la_*/\la+o(1).
+\]
+\item If $\ell\to0$ and $|B(t_c)|$ stays bounded below, $\norm{DM}_I\ge c\rho$ and $\norm{D\Delta}_I\le C b^{-2}(\rho+\ell)$. By (5),
+$\ell/\rho\le\ell+C\log(2+j)/\log(2/h)=O(1)$ since $b\asymp j$ and $jh\to0$.
+\end{itemize}
+These cases exhaust subsequences. In particular, setting $\gamma=0$ and $\om=\om_j$ proves strict positivity of \emph{all} the patch products at once.
+\page{10 \quad Excluding imaginary roots}
+By (6) a necessary condition for a root, when $\gamma>0$ and $\gamma\norm E<1$, is
+\[
+ \operatorname{Re}\av{L_j(I_{\rm op}+i\gamma T)^{-1}R_j}=0.                \tag{8}
+\]
+The inverse with negative imaginary sign also exists by conjugation. Averaging the two gives $(I_{\rm op}+\gamma^2T^2)^{-1}$. This algebraic identity uses the reality of $T$ and makes no symmetry assumption. The operator in the real part is therefore reduced to an expression involving $T^2$, which need not be positive.
+
+\subt{A small perturbation in the rescaled coordinates}
+Using the same $D$ as in (7), compute
+\begin{align*}
+ D(I_{\rm op}+\gamma^2T^2)D&=I_{\rm op}+J,\\
+ J&=\gamma^2 D(d PE+d EP+E^2)D .
+\end{align*}
+The key bounds $\norm D\le1$ and $\gamma |d|\norm{DP}=\gamma|d|\rho\le1$ hold even if $\gamma|d|$ diverges. Consequently for $\eta=\gamma\norm E$,
+\[
+ \norm J\le 2\eta+\eta^2 .
+\]
+Choose $0<c(\la)\le1$ sufficiently small that $\gamma H\le c(\la)$ guarantees $\eta<1$ and $\norm J/(1-\norm J)<\alpha/2$ with $\norm J<1$, using (5) and (7).
+
+Inverting and using selfadjointness of $D$ gives
+\begin{align*}
+ \operatorname{Re}\av{L_j(I_{\rm op}+i\gamma T)^{-1}R_j}
+ &=\av{(DL_j)(I_{\rm op}+J)^{-1}(DR_j)}\\
+ &\ge(\alpha-\norm{(I_{\rm op}+J)^{-1}-I_{\rm op}})
+             \norm{DL_j}_I\norm{DR_j}_I\\
+ &>0 .
+\end{align*}
+This contradicts (8). Negative imaginary frequencies follow by complex conjugation, and zero is excluded by the strictly positive eigenvalues of $A_1$. Thus for every allowed geometry and positive strength under the bound, the imaginary axis contains no pole.
+
+The estimate uses dominance only after rescaling by $D$ on both sides. A bound on the unscaled inverse error by $O(\eta)$ need not suffice, since the real part from the constant component can be suppressed by a factor $\rho^2$.
+\page{11 \quad Continuing into the open left half-plane}
+Fix a geometry satisfying the preceding estimates and let $G=c(\la)/H$. At fixed $h>0$ the damping multiplier is bounded, $\norm W=1/(2h)$. At any root outside the undamped set the coefficient equations and bounded synthesis and analysis in Section 4 imply
+\[
+ 1\le C\frac{G}{2h}\sup_j\frac{|z|}{|z^2+\om_j^2|}
+ \le C\frac{G}{2h}\frac{1}{\operatorname{dist}(z,\{\pm i\om_j\})},
+ \qquad 0\le\gamma\le G .
+\]
+For the second inequality at least one of $|z\pm i\om_j|$ is at least $|z|$. As $\om_{j+1}-\om_j\to\infty$, every sufficiently large circle of radius $(\om_j+\om_{j+1})/2$ is free of roots throughout the strength interval.
+
+\subt{Counting inside one circle at a time}
+The boundary determinant obtained by shooting from the clamp with two independent initial second and third derivatives is entire in $z$ and continuous in $\gamma$ by the matrix exponentials in Section 12. Its zeros are exactly the modes. It is nonzero at $z=0$, so a fixed circle as above encloses finitely many zeros at $\gamma=0$. At each, the complement reduction in Section 7 describes all nearby roots for small $\gamma$, since the complementary equation remains invertible there. Each branch enters the left half-plane by (7) and the derivative formula. On the compact remainder of the closed disk outside small neighborhoods of the initial roots the determinant stays nonzero for sufficiently small $\gamma$ by continuity.
+
+Thus for some positive strength, possibly different for each circle, the enclosed right half-disk is root free. Its boundary remains root free for every $0<\gamma\le G$ by the circle bound and Section 10. The argument principle keeps the count zero throughout this connected interval. Letting the radii tend to infinity gives the asserted strict modal stability, without needing a common perturbation radius for the infinitely many undamped roots.
+
+\subt{What a counterexample must do}
+For fixed $\la>\la_*$, any sequence of bad placements with $\eps\to0$ must have $\gamma>c(\la)/H$ eventually. At each such geometry a crossing on the imaginary axis would be necessary at some positive gain up to the bad gain. Indeed the circle argument works on every fixed bounded gain interval at fixed geometry. Neither this observation nor the small-$\eta$ argument controls arbitrarily large $\gamma H$.
+\page{12 \quad A finite instability certificate}
+For a positive integer scale $k$ use the state $(u,u'/k,u''/k^2,u'''/k^3)$. With local coefficient $v$ the state matrix and propagation over length $l$ are
+\[
+ C_v(z)=
+ \begin{pmatrix}0&k&0&0\\0&0&k&0\\0&0&0&k\\
+ -z(z+v)/k^3&0&-1/k&0\end{pmatrix},\qquad
+ P_v(l)=\exp(l C_v(z)).
+\]
+Let $F(z)$ be the determinant of the lower right $2\times2$ block of
+\[
+ P_0(s-h)\,P_{\gamma/(2h)}(2h)\,P_0(1-s-h).
+\]
+Indeed the clamp sets the first two initial entries to zero, and the free end sets the last two final entries to zero. This proves the determinant criterion, including at exceptional values where a spatial characteristic polynomial has a multiple root.
+
+\subt{A two-point test}
+Take a center $z_0$ and a radius $0<r<1/2$ with $\operatorname{Re}z_0>r$ and $|z_0|+1<k^2$. On the closed unit disk about $z_0$ the matrix infinity norm satisfies
+\[
+ \norm{C_v(z)}_\infty\le k+(1+v)/k,\qquad
+ |F(z)|\le M_k=2\exp(2(k+(1+\gamma)/k)).
+\]
+This follows by multiplication of the exponential norm bounds and integration of the drag, whose total is $\gamma$.
+
+Write $a_0=F(z_0)$ and $a_1=F(z_0+r)$. By Cauchy's coefficient estimate the Taylor coefficients about $z_0$ are bounded by $M_k$. Subtracting the secant slope cancels the linear term exactly, and on $|w|=r$,
+\[
+ |F(z_0+w)-(a_1-a_0)w/r|
+ \le |a_0|+\frac{2M_k r^2}{1-r}.
+\]
+Hence the strict inequality
+\[
+ |a_1-a_0|>|a_0|+4M_k r^2
+\]
+certifies exactly one zero, counted with multiplicity, in this unstable disk by Rouch\'e's theorem. The implementation uses complex balls for the determinant evaluations and strict interval comparisons. A failed test has no implication for stability. Neither a mode truncation nor separation of nearby approximate frequencies is needed.
+\page{13 \quad Benchmarks and sources}
+\includegraphics[width=\linewidth]{nodes.png}
+{\small Left, the two shapes scaled so that each hyperbolic part is one at the tip, with $s$ at the midpoint of their nearest tip nodes. Right, the limiting product in (4) under exact mean tuning. Shading marks negative product in the two tests.}
+
+\subt{Four finite examples}
+The table rounds the root coordinates. The complete decimal centers in \texttt{unstable.json} each pass Section 12 at radius $10^{-27}$. All four examples have $h/\eps^3<0.20$. They illustrate genuine growth for a finite patch and do not decide the question above threshold.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$\eps$ & $s$ & $h$ & $\gamma$ & $k$ & $\operatorname{Re}z$ & $\operatorname{Im}z$\\
+\midrule
+.14 & .132934 & .0004 & 1 & 8 & $1.18503\,10^{-5}$ &61.32403\\
+.075 & .07356661 & .000063 &1&15& $1.18799\,10^{-6}$ &199.42980\\
+.045 & .04409734 & .000013 &1&24& $1.57461\,10^{-7}$ &554.70750\\
+.23 & .21867 & .002 &5&5& $4.35018\,10^{-4}$ &21.72986\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent check propagates four spatial exponentials at 100 decimal places and separately shoots undamped modes from the tip. These numerical checks supplement the interval certificates.
+
+\subt{Sources and related models}
+{\small
+[1] M. Tommasini, O. N. Kirillov, D. Misseroni and D. Bigoni, \href{https://arxiv.org/abs/1611.03886v1}{The destabilizing effect of external damping}, Eqs. (21)--(23). The external coefficient there is uniform.
+
+[2] D. Bigoni, O. N. Kirillov, D. Misseroni, G. Noselli and M. Tommasini, \href{https://arxiv.org/abs/1804.07378v1}{Flutter and divergence instability in the Pfl\"uger column}. The experimental configuration includes end inertia.
+
+[3] F. D'Annibale, M. Ferretti and A. Luongo, \href{https://doi.org/10.1016/j.ijmecsci.2016.03.008}{Improving the linear stability of the Beck's beam by added dashpots}. This concerns lumped devices on a damped beam.
+
+[4] M. Warda, \href{https://arxiv.org/abs/2605.14702v2}{Weakly nonlinear dynamics of follower-force-induced oscillations in Cosserat rods}. This related model concerns nonlinear onset in viscous flow.
+}
+\end{document}
